@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { CreditCard, MapPin, MessageCircle, Phone, Star } from "lucide-react";
+import { CalendarCheck, Clock, CreditCard, MapPin, MessageCircle, Phone, Star } from "lucide-react";
 
 import heroPoster from "@/assets/carro-lavado-capa.jpg.asset.json";
 import heroVideo from "@/assets/carro-lavado.mp4.asset.json";
@@ -11,7 +11,14 @@ import { PriceTable } from "@/components/price-table";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
-import { business, mapsLink, reviews, services, whatsappLink } from "@/lib/business";
+import {
+  business,
+  mapsLink,
+  openingHoursDisplay,
+  reviews,
+  services,
+  whatsappLink,
+} from "@/lib/business";
 
 const title = "Lava Jato e Estética Automotiva G.S | Montes Claros, MG";
 const description =
@@ -90,6 +97,12 @@ function Index() {
                     <MessageCircle />
                     Agendar pelo WhatsApp
                   </a>
+                </Button>
+                <Button asChild variant="glass" size="xl">
+                  <Link to="/agendar">
+                    <CalendarCheck />
+                    Escolher dia e horário
+                  </Link>
                 </Button>
                 <Button asChild variant="glass" size="xl">
                   <Link to="/precos">Ver preços</Link>
@@ -200,6 +213,20 @@ function Index() {
                     <a href={business.phoneHref} className="text-muted-foreground hover:text-primary">
                       {business.phoneDisplay}
                     </a>
+                  </div>
+                </li>
+                <li className="flex gap-4">
+                  <Clock className="mt-0.5 size-5 shrink-0 text-primary" />
+                  <div className="min-w-0">
+                    <p className="font-semibold">Horário de funcionamento</p>
+                    <dl className="text-muted-foreground">
+                      {openingHoursDisplay.map((row) => (
+                        <div key={row.days} className="flex gap-2">
+                          <dt>{row.days}:</dt>
+                          <dd>{row.hours}</dd>
+                        </div>
+                      ))}
+                    </dl>
                   </div>
                 </li>
                 <li className="flex gap-4">

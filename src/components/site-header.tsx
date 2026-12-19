@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { MessageCircle } from "lucide-react";
+import { CalendarCheck } from "lucide-react";
 
 import logo from "@/assets/logo-gs.png.asset.json";
 import { Button } from "@/components/ui/button";
-import { business, whatsappLink } from "@/lib/business";
+import { business } from "@/lib/business";
 
 const linkClass =
   "shrink-0 rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-primary";
@@ -28,10 +28,10 @@ export function SiteHeader() {
           <HeaderLinks />
         </nav>
         <Button asChild variant="glow" className="shrink-0 rounded-full">
-          <a href={whatsappLink()} target="_blank" rel="noreferrer">
-            <MessageCircle />
+          <Link to="/agendar">
+            <CalendarCheck />
             Agendar
-          </a>
+          </Link>
         </Button>
       </div>
       <nav

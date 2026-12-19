@@ -26,11 +26,13 @@ export const services = [
   {
     title: "Lavagem simples",
     price: "A partir de R$60",
+    pricedBySize: true,
     description: "Lavagem externa caprichada para o dia a dia do seu carro.",
   },
   {
     title: "Lavagem completa",
     price: "Valor a combinar",
+    pricedBySize: false,
     description: "Cuidado por dentro e por fora, com o valor definido conforme o veículo.",
   },
 ] as const;
@@ -51,4 +53,21 @@ export const reviews = [
     author: "gilberto ferreira",
     text: "Excelente no atendimento e os serviços são de ótima qualidade!",
   },
+] as const;
+
+/** Funcionamento por dia da semana (0 = domingo); null = fechado. */
+export const openingHours = [
+  null,
+  { open: "08:00", close: "18:00" },
+  { open: "08:00", close: "18:00" },
+  { open: "08:00", close: "18:00" },
+  { open: "08:00", close: "18:00" },
+  { open: "08:00", close: "18:00" },
+  { open: "08:00", close: "13:00" },
+] as const;
+
+export const openingHoursDisplay = [
+  { days: "Segunda a sexta", hours: "08:00–18:00" },
+  { days: "Sábado", hours: "08:00–13:00" },
+  { days: "Domingo", hours: "Fechado" },
 ] as const;
