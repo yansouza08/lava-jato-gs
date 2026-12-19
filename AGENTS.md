@@ -33,3 +33,4 @@ use the editor.
 
 - Business facts (name, address, phone, prices, reviews) live in `src/lib/business.ts`; pages and components read from it, so a change is made once.
 - Sections shared by more than one page (header, footer, price table) are components in `src/components/`; route files only compose them.
+- Images live in `public/images` and videos in `public/videos`, referenced by local paths (`/images/...`), never as Lovable `.asset.json` pointers: the site is also deployed on Vercel from GitHub, where Lovable asset URLs do not resolve.

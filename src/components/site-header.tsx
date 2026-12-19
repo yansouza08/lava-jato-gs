@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { CalendarCheck } from "lucide-react";
 
-import logo from "@/assets/logo-gs.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { business } from "@/lib/business";
 
@@ -14,7 +13,7 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5">
         <Link to="/" className="flex min-w-0 items-center gap-3">
           <img
-            src={logo.url}
+            src="/images/logo-gs.png"
             alt={`Logo ${business.shortName}`}
             width={44}
             height={44}

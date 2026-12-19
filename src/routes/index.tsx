@@ -1,12 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CalendarCheck, Clock, CreditCard, MapPin, MessageCircle, Phone, Star } from "lucide-react";
 
-import heroPoster from "@/assets/carro-lavado-capa.jpg.asset.json";
-import heroVideo from "@/assets/carro-lavado.mp4.asset.json";
-import fachada from "@/assets/fachada.png.asset.json";
-import lavagemMotor from "@/assets/lavagem-motor.jpg.asset.json";
-import picapeCinza from "@/assets/picape-cinza.jpg.asset.json";
-import sedanBranco from "@/assets/sedan-branco.jpg.asset.json";
 import { PriceTable } from "@/components/price-table";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -39,9 +33,9 @@ export const Route = createFileRoute("/")({
 });
 
 const gallery = [
-  { src: sedanBranco.url, alt: "Sedan branco limpo e brilhando após a lavagem" },
-  { src: picapeCinza.url, alt: "Picape cinza recém-lavada no lava jato" },
-  { src: lavagemMotor.url, alt: "Equipe fazendo a limpeza do motor de dois carros" },
+  { src: "/images/sedan-branco.jpg", alt: "Sedan branco limpo e brilhando após a lavagem" },
+  { src: "/images/picape-cinza.jpg", alt: "Picape cinza recém-lavada no lava jato" },
+  { src: "/images/lavagem-motor.jpg", alt: "Equipe fazendo a limpeza do motor de dois carros" },
 ];
 
 function Stars() {
@@ -65,8 +59,8 @@ function Index() {
             <div className="absolute inset-0 -z-10 lg:static lg:z-0 lg:order-2 lg:h-[min(76vh,720px)] lg:aspect-[5/9] lg:overflow-hidden lg:rounded-3xl lg:border lg:border-border lg:shadow-glow">
               <video
                 className="size-full object-cover"
-                src={heroVideo.url}
-                poster={heroPoster.url}
+                src="/videos/carro-lavado.mp4"
+                poster="/images/carro-lavado-capa.jpg"
                 autoPlay
                 muted
                 loop
@@ -253,7 +247,7 @@ function Index() {
               </div>
             </div>
             <img
-              src={fachada.url}
+              src="/images/fachada.png"
               alt="Fachada do Lava Jato G.S, com o muro pintado com a logo"
               loading="lazy"
               className="aspect-[4/3] w-full rounded-2xl border border-border object-cover"
