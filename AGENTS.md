@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Business facts (name, address, phone, prices, reviews) live in `src/lib/business.ts`; pages and components read from it, so a change is made once.
+- Sections shared by more than one page (header, footer, price table) are components in `src/components/`; route files only compose them.
